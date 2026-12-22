@@ -54,7 +54,7 @@ Monthly return is computed as (this month’s price − last month’s price) / 
 
 Every stock was more volatile than the index (as one would typically expect; as the Standard and Poor's 500 is a conglomerate of shares in various stocks). In particular, Microsoft’s standard deviation was more than twice the market’s.
 
-![Price index of MSFT and the S&P 500, and a QQ plot of MSFT residuals](data_and_diagnostics.png)
+<img width="1600" height="640" alt="3d93871e-a575-4d8d-a7e4-d3ae86710f50" src="https://github.com/user-attachments/assets/4ce5d303-9a75-4f11-8427-a3192a64fa41" />
 
 *Figure: MSFT and S&P 500 price indexes (left) and QQ plot of MSFT regression residuals (right). The bend away from the line in the tails shows non-normality. Source: vega-datasets 2.8.0; author’s calculations.*
 
