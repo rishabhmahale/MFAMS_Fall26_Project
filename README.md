@@ -24,29 +24,27 @@ C = S\,N(d_1) - K e^{-rT} N(d_2),\quad d_1=\frac{\ln(S/K)+(r+\sigma^2/2)T}{\sigm
 
 Here S is the stock price, K the strike, r the risk-free rate, σ the volatility, T the time to expiry in years and N the standard normal distribution function.
 
+The following Option Greeks are helpful to know:
+
 | Sensitivity | What it measures | Link to regression |
 | --- | --- | --- |
 | Beta | Stock return per unit of market return | The slope β₁ |
 | Delta | Option value change per $1 change in stock price | Drives the option-on-stock slope |
 | Gamma | Change in delta per $1 change in stock price | Explains curvature around the fitted line |
-| Elasticity | Option return per unit of stock return | Comparable to a slope on returns |
+| Elasticity | Option return per unit of stock return | Comparable to a slope of line on returns |
 
 ## Data and sources
 
-**When the data are from:** monthly observations from January 2000 to March 2010, which gives 123 prices and 122 returns for each series.
-
-**Where they were obtained:** the npm package of [vega-datasets](https://github.com/vega/vega-datasets), version 2.8.0, downloaded on December 21, 2026.
+The data are monthly observations from January 2000 to March 2010, which gives 123 prices and 122 returns for each series. They are obtained from the npm package of [vega-datasets](https://github.com/vega/vega-datasets), version 2.8.0.
 
 | File | Series used | Contents |
 | --- | --- | --- |
 | stocks.csv | MSFT, IBM, AAPL, AMZN | Monthly stock prices |
 | sp500.csv | S&P 500 | Monthly index values |
 
-The [dataset documentation](https://vega.github.io/vega-datasets/datapackage.html) describes the index values as monthly closes. It does not name the original market data provider for either file. It also does not say whether stock prices are adjusted for dividends. These are teaching datasets, so results should be checked against an exchange or research database before any real use.
+Monthly return is computed as (this month’s price − last month’s price) / last month’s price, and it's summary statistics per stock/index are shown in the table below:
 
-Return is computed as (this month’s price − last month’s price) / last month’s price.
-
-| Monthly return | Mean | Median | Std. dev. | Minimum | Maximum |
+| Stock/Index | Mean | Median | Std. dev. | Minimum | Maximum |
 | --- | --- | --- | --- | --- | --- |
 | MSFT | 0.0022 | 0.0044 | 0.0993 | −0.3436 | 0.4074 |
 | IBM | 0.0053 | 0.0072 | 0.0853 | −0.2264 | 0.3537 |
@@ -54,7 +52,7 @@ Return is computed as (this month’s price − last month’s price) / last mon
 | AMZN | 0.0201 | 0.0150 | 0.1716 | −0.4113 | 0.6218 |
 | S&P 500 | −0.0006 | 0.0070 | 0.0462 | −0.1694 | 0.0967 |
 
-Every stock was more volatile than the index. Microsoft’s standard deviation was more than twice the market’s.
+Every stock was more volatile than the index (as one would typically expect; as the Standard and Poor's 500 is a conglomerate of shares in various stocks). In particular, Microsoft’s standard deviation was more than twice the market’s.
 
 ![Price index of MSFT and the S&P 500, and a QQ plot of MSFT residuals](data_and_diagnostics.png)
 
