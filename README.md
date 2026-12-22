@@ -125,7 +125,7 @@ The first period has 59 monthly returns and the second 63. The market’s volati
 
 A call option magnifies the stock’s sensitivity to the market by more than seven times. NOTE: This example is a **simulation**: option values come from the Black–Scholes formula, not from traded prices.
 
-Each month, a new three-month call is assumed with stock price and s<img width="1600" height="672" alt="646db70c-847e-4bcc-a4f2-50bbcd1e8ed9" src="https://github.com/user-attachments/assets/7824a10e-1f47-4bc2-a335-600053f1ee49" />
+Each month, a new three-month call is assumed with stock price and s<img width="1280" height="640" alt="ef968711-30fb-4460-9569-df98f8aff067" src="https://github.com/user-attachments/assets/945e7cdd-c45c-49a6-807f-c35bf1504fe8" />
 trike of $100, a 3% risk-free rate and volatility of 34.4% (MSFT’s annualized figure). It is revalued one month later using that month’s actual MSFT return.
 
 At the start the option is worth $7.21. Its delta (the change in option value for a $1 change in the stock price) is 0.552, and its gamma (the change in delta for a $1 change in the stock price) is 0.023. The percentage sensitivity, or elasticity, is delta × stock price / option value = 7.65.
@@ -155,7 +155,7 @@ The higher the strike, the cheaper the call and the larger its percentage sensit
 
 Delta falls as the strike rises, because each dollar of stock movement matters less to the option’s dollar value. Elasticity rises because the option costs much less.
 
-![Profit at expiry for stock, call, and stock plus put](payoffs.png)
+
 
 *Figure: profit at expiry with a $100 purchase price and strike. The put sets a floor on losses, and the call risks only its $7.21 cost. Interest on the premiums is ignored.*
 
