@@ -1,6 +1,5 @@
 # Derivatives, Sensitivities, and Market Relationships
 
-Dec 21, 2026 · @Throwaway
 
 ## Introduction and data
 
