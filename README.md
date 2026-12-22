@@ -3,9 +3,9 @@
 
 ## Introduction and data
 
-Microsoft’s monthly returns moved about 1.25% for each 1% move in the S&P 500, but the market explains only a third of their variation. This project follows the Capital Asset Pricing Model (CAPM) application in Frees, *Regression Modeling with Actuarial and Financial Applications*, Section 2.7.
+Microsoft’s monthly returns moved about 1.25% for each 1% move in the S&P 500, but, as we will found out, the market explains only a third of their variation. This project follows the Capital Asset Pricing Model (CAPM) application and its connection to linear regression, with data from Frees, *Regression Modeling with Actuarial and Financial Applications*, Section 2.7.
 
-Three questions guide it:
+We will explore the following questions in our project:
 
 1. How sensitive is a stock’s return to the market’s return?
 2. How reliable is that estimate?
@@ -14,11 +14,11 @@ Three questions guide it:
 
 ## Background: derivatives and their sensitivities
 
-A financial derivative is a contract whose value depends on an underlying asset, here a share of stock. A **call option** is the right to buy the share at a set strike price by a set date. A **put option** is the right to sell it.
+A financial derivative is a contract whose value depends on an underlying asset, here a share of stock. For ease in this project, we will assume no dividends. A **call option** is the right (but not obligation) to buy the share at a set strike price by a set date. A **put option** gives the right (but no obligation) to sell it. If the stock price goes higher/lower, we benefit if longing a call/put option (respectively). Otherwise, we just lose our premium at time 0.
 
 The Black–Scholes formula values a European call on a stock that pays no dividends:
 
-```latex
+```math
 C = S\,N(d_1) - K e^{-rT} N(d_2),\quad d_1=\frac{\ln(S/K)+(r+\sigma^2/2)T}{\sigma\sqrt{T}},\quad d_2=d_1-\sigma\sqrt{T}
 ```
 
