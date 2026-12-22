@@ -125,8 +125,7 @@ The first period has 59 monthly returns and the second 63. The market’s volati
 
 A call option magnifies the stock’s sensitivity to the market by more than seven times. NOTE: This example is a **simulation**: option values come from the Black–Scholes formula, not from traded prices.
 
-Each month, a new three-month call is assumed with stock price and s<img width="1280" height="640" alt="ef968711-30fb-4460-9569-df98f8aff067" src="https://github.com/user-attachments/assets/945e7cdd-c45c-49a6-807f-c35bf1504fe8" />
-trike of $100, a 3% risk-free rate and volatility of 34.4% (MSFT’s annualized figure). It is revalued one month later using that month’s actual MSFT return.
+Each month, a new three-month call is assumed with stock price and strike of $100, a 3% risk-free rate and volatility of 34.4% (MSFT’s annualized figure). It is revalued one month later using that month’s actual MSFT return.
 
 At the start the option is worth $7.21. Its delta (the change in option value for a $1 change in the stock price) is 0.552, and its gamma (the change in delta for a $1 change in the stock price) is 0.023. The percentage sensitivity, or elasticity, is delta × stock price / option value = 7.65.
 
@@ -155,8 +154,7 @@ The higher the strike, the cheaper the call and the larger its percentage sensit
 
 Delta falls as the strike rises, because each dollar of stock movement matters less to the option’s dollar value. Elasticity rises because the option costs much less.
 
-
-
+<img width="1280" height="640" alt="ef968711-30fb-4460-9569-df98f8aff067" src="https://github.com/user-attachments/assets/945e7cdd-c45c-49a6-807f-c35bf1504fe8" />
 *Figure: profit at expiry with a $100 purchase price and strike. The put sets a floor on losses, and the call risks only its $7.21 cost. Interest on the premiums is ignored.*
 
 ## Reshaping sensitivity with a protective put
@@ -177,23 +175,12 @@ The evidence on the slopes is suggestive rather than conclusive. The gap of 0.52
 
 ## Conclusions and limitations
 
-| Question | Answer |
-| --- | --- |
-| How sensitive is the stock? | MSFT’s slope on the S&P 500 is 1.25 |
-| How reliable is that? | 95% interval 0.93 to 1.56; it was lower after 2004 |
-| How does a call change it? | Slope on the market rises to 9.24 |
-| Can a derivative reshape it? | With a put, 0.87 up and 0.35 down, though the gap is not significant |
+The conclusions are that the market is a significant but partial driver of stock returns, and that a derivative on a stock carries an amplified version of that exposure. Microsoft's slope on the S&P 500 is 1.25, with a 95% confidence interval of 0.93 to 1.56, although the slope was lower after 2004. Holding a call option instead raises the slope on the market to 9.24. A protective put can reshape the sensitivity, giving slopes of 0.87 in rising months and 0.35 in falling months, although this difference is not statistically significant.
 
-The market is a significant but partial driver of stock returns, and a derivative on a stock carries an amplified version of that exposure. Keep these limits in mind:
-
-- The data end in 2010 and include two major downturns, so current sensitivities may differ.
-- The original price provider and dividend treatment are not documented. Returns are not measured in excess of the risk-free rate.
-- The S&P 500 series here is the standard index; Frees uses the equally weighted version.
-- Monthly returns have heavy tails, so the t-tests and prediction interval are approximate.
-- The option results assume constant volatility and no dividends.
+The limitations are that the data end in 2010 and include two major downturns, so current sensitivities may differ. The original price provider and dividend treatment are not documented, and returns are not measured in excess of the risk-free rate. The S&P 500 series used here is the standard index, whereas Frees uses the equally weighted version. Monthly returns also have heavy tails, so the t-tests and prediction interval are approximate. Finally, the option results are simulated and assume constant volatility and no dividends.
 
 ## References
 
 - Frees, E. W. *Regression Modeling with Actuarial and Financial Applications*, Chapter 2, Basic Linear Regression.
-- Vega. [vega-datasets](https://github.com/vega/vega-datasets), version 2.8.0, files stocks.csv and sp500.csv, data for January 2000 to March 2010. Accessed December 21, 2026.
-- Vega. [vega-datasets data package documentation](https://vega.github.io/vega-datasets/datapackage.html). Accessed December 21, 2026.
+- Vega. [vega-datasets](https://github.com/vega/vega-datasets), version 2.8.0, files stocks.csv and sp500.csv, data for January 2000 to March 2010.
+- Vega. [vega-datasets data package documentation](https://vega.github.io/vega-datasets/datapackage.html).
