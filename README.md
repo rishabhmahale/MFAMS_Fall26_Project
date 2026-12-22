@@ -62,15 +62,15 @@ Every stock was more volatile than the index (as one would typically expect; as 
 
 The market model is a basic linear regression of the security return r on the market return rₘ:
 
-```latex
+```math
 r_i = \beta_0 + \beta_1 r_{m,i} + \varepsilon_i
 ```
 
-The slope β₁ is the stock’s sensitivity to the market: the change in expected stock return per unit change in market return. A slope above 1 is called aggressive and a slope below 1 defensive. It is estimated by least squares, which chooses the line with the smallest sum of squared deviations. The model assumes independent errors with mean zero and constant variance; normal errors are also assumed for the t-tests and intervals.
+The slope β₁ is the stock’s sensitivity to the market: the change in **expected** stock return per unit change in market return. A slope above 1 is called aggressive and a slope below 1 defensive. It is estimated by least squares, which chooses the line with the smallest sum of squared deviations. The model assumes independent errors with mean zero and constant variance. In addition, normal errors are also assumed for the t-tests and intervals.
 
 ## Regression results and sensitivities
 
-The fitted line for Microsoft is **MSFT = 0.0029 + 1.247 × S&P500**, and the slope is clearly different from zero.
+The fitted line for Microsoft is **MSFT = 0.0029 + 1.247 × S&P500**, and the slope is clearly different from zero (though the p-value rigorously confirms this).
 
 | Statistic | Value |
 | --- | --- |
@@ -81,13 +81,13 @@ The fitted line for Microsoft is **MSFT = 0.0029 + 1.247 × S&P500**, and the sl
 | R² | 33.6% |
 | Residual standard deviation s | 0.0812 |
 
-**Is Microsoft aggressive?** The estimate exceeds 1, but the t-ratio for β₁ = 1 is (1.247 − 1) / 0.160 = 1.54. That is below the critical value of about 1.98, so we cannot reject a slope of 1 at the 5% level.
+**Is Microsoft aggressive?** The estimate exceeds 1, however the t-ratio for β₁ = 1 is (1.247 − 1) / 0.160 = 1.54. That is below the critical value of about 1.98, so we cannot reject a slope of 1 at the 5% level. In fact, as can be seen in the 95% confidence intervals, there are plausible values for the slope below 1 (down to 0.93).
 
 **Prediction.** If the market gains 5% in a month, the predicted MSFT return is 6.5%. The 95% prediction interval is wide, about −9.7% to 22.7%.
 
 **Risk split.** The market component b₁²sₓ² is 0.0033 of MSFT’s total variance of 0.0099, or 34%. The remaining 66% is specific to the company and can be reduced by diversifying.
 
-**Unusual points.** January 2001 is the largest outlier: MSFT rose 40.7% while the market rose 3.5%. April 2000 (MSFT −34.4%) is another. Removing January 2001 changes the slope from 1.247 to 1.197 and R² from 33.6% to 35.8%, so the conclusions hold.
+**Unusual points.** January 2001 is the largest outlier: MSFT rose 40.7% while the market rose 3.5%. April 2000 (MSFT −34.4%) is another. Removing January 2001 changes the slope from 1.247 to 1.197 and R² from 33.6% to 35.8%, so our conclusions hold even without considering this potential outlier.
 
 **Comparison across stocks.**
 
@@ -98,14 +98,14 @@ The fitted line for Microsoft is **MSFT = 0.0029 + 1.247 × S&P500**, and the sl
 | Microsoft | 1.25 | 0.93 to 1.56 | 33.6% |
 | IBM | 1.22 | 0.97 to 1.47 | 43.8% |
 
-Amazon and Apple have intervals entirely above 1, so both were aggressive over this period.
+Notice that Amazon and Apple have intervals entirely above 1, so both were aggressive over this period. In addition, the largest portion of a stock the market was able to explain was IBM at 43.8% of the variability in the returns.
 
-## Checking the model
+## Limitations of the model
 
-The fitted line is a useful summary, but the residuals are not normal. A Shapiro–Wilk test rejects normality (p < 0.001), and 5 of 122 standardized residuals exceed 2 in absolute value.
+The fitted line is a useful summary, but the residuals are not normal (one of the major assumptions of basic linear regression). The problem is in the far tails: 4 of 122 standardized residuals exceed 3 in absolute value, against about 0.3 expected under normality.
 
-- **Independence:** the correlation between consecutive residuals is −0.19, a mild negative pattern at the edge of significance.
-- **High leverage:** 3 months have more than three times the average leverage. The largest is October 2008, when the index fell 16.9%.
+- **Independence:** the correlation between consecutive residuals is −0.19, a mild negative pattern that is potentially of significance.
+- **High leverage:** 3 months have more than three times the average leverage. The largest is October 2008, when the index fell 16.9%. These can drastically affect the slopes and corresponding s and R^2 values.
 - **Effect on inference:** the slope is very far from zero, but exact p-values and prediction limits should be read as approximate.
 
 ## Has the sensitivity stayed the same?
@@ -123,9 +123,10 @@ The first period has 59 monthly returns and the second 63. The market’s volati
 
 ## Derivative example: a call option
 
-A call option magnifies the stock’s sensitivity to the market by more than seven times. This example is a **simulation**: option values come from the Black–Scholes formula, not from traded prices.
+A call option magnifies the stock’s sensitivity to the market by more than seven times. NOTE: This example is a **simulation**: option values come from the Black–Scholes formula, not from traded prices.
 
-Each month, a new three-month call is assumed with stock price and strike of $100, a 3% risk-free rate and volatility of 34.4% (MSFT’s annualized figure). It is revalued one month later using that month’s actual MSFT return.
+Each month, a new three-month call is assumed with stock price and s<img width="1600" height="672" alt="646db70c-847e-4bcc-a4f2-50bbcd1e8ed9" src="https://github.com/user-attachments/assets/7824a10e-1f47-4bc2-a335-600053f1ee49" />
+trike of $100, a 3% risk-free rate and volatility of 34.4% (MSFT’s annualized figure). It is revalued one month later using that month’s actual MSFT return.
 
 At the start the option is worth $7.21. Its delta (the change in option value for a $1 change in the stock price) is 0.552, and its gamma (the change in delta for a $1 change in the stock price) is 0.023. The percentage sensitivity, or elasticity, is delta × stock price / option value = 7.65.
 
@@ -138,7 +139,7 @@ The regression slope on MSFT (7.86) is close to the Black–Scholes elasticity (
 
 The sensitivities combine approximately by multiplication: option-to-market ≈ option-to-stock × stock-to-market = 7.65 × 1.247 = 9.54. This is close to the estimated 9.24.
 
-![Scatter plots of MSFT against the market and the simulated option against MSFT](market_model_plots.png)
+<img width="1600" height="672" alt="646db70c-847e-4bcc-a4f2-50bbcd1e8ed9" src="https://github.com/user-attachments/assets/bb26c965-136f-4e69-b688-3d3939fa89f8" />
 
 *Figure: fitted market model (left) and simulated option returns (right). The option points curve away from the straight line, which is the effect of gamma.*
 
